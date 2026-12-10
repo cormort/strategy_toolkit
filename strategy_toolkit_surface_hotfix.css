@@ -193,3 +193,8 @@ html[data-theme="light"] .analysis-p {
   }
   html[data-theme="dark"] .guide-toggle button { width: 100%; min-height: 46px; }
 }
+
+/* 手機版：標籤列會橫向捲動，把「讀書筆記」連結排到第一個，不必滑動就看得到 */
+@media (max-width: 720px) {
+  .workspace-hero__meta > a { order: -1; }
+}
