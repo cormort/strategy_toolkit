@@ -126,9 +126,13 @@ def render_section(sec):
     out = [' <section class="sheet-section" id="sec-%s">' % sec['key'],
            ' <h3 class="sheet-h3">%s %s</h3>' % (sec['num'], esc(sec['title'])),
            ' <p class="sheet-desc">%s</p>' % esc(sec['desc'])]
-    if sec.get('criteria') or sec.get('example'):
+    if sec.get('origin') or sec.get('criteria') or sec.get('example'):
         out.append(' <details class="fw-guide">')
-        out.append(' <summary>判讀準則與實例</summary>')
+        out.append(' <summary>%s判讀準則與實例</summary>' % ('原始目的、' if sec.get('origin') else ''))
+        if sec.get('origin'):
+            # 沿用 fw-criteria 的樣式，深色／淺色主題都不必另寫 CSS
+            out.append(' <div class="fw-criteria fw-origin"><strong>原始目的與情境</strong><p>%s</p></div>'
+                       % esc_nl(sec['origin']))
         if sec.get('criteria'):
             out.append(' <div class="fw-criteria"><strong>判讀準則</strong><p>%s</p></div>'
                        % esc_nl(sec['criteria']))
