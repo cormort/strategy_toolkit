@@ -1,4 +1,4 @@
-# 商業生命週期策略工具箱 v3
+# 策略決策工作台 v4（原「商業生命週期策略工具箱」）
 
 單頁 HTML 工具：把「與階段無關的策略分析」集中在一個分頁做一次，各階段分頁只留下該階段
 特有的判讀問題；每個框架都附判讀準則與實例，VRIO 與 BCG 會自動算出結論，BCG 支援多個
@@ -11,12 +11,14 @@
 
 ```
 src/content.py        內容資料 —— 唯一真實來源（框架、階段、欄位、準則、實例、舊存檔對應表）
-src/template.html     版面外殼（CSS / JS / 分頁按鈕，不含各階段內容）
+src/template.html     版面外殼（v4 版面、JS、分頁按鈕，不含各階段內容）
 src/render.py         產生器：content.py + template.html → index.html
 build.sh              產生 index.html 並重編 Tailwind CSS（改完一律跑這個）
 build-tailwind.sh     只重編 Tailwind CSS
 index.html            ⚠️ 產生出來的檔案，不要直接編輯
 assets/tailwind.css   產生出來的 Tailwind 靜態 CSS
+strategy_toolkit_dark_retested.css   v4 主要樣式（含深色模式），手寫，template.html 以 <link> 載入
+strategy_toolkit_surface_hotfix.css  v4 表面樣式修正，手寫，排在上一個之後載入
 ```
 
 ## 分頁結構
@@ -35,7 +37,8 @@ assets/tailwind.css   產生出來的 Tailwind 靜態 CSS
 |---|---|
 | 問題文字、提示、準則、實例、階段判讀 | `src/content.py` |
 | 新增一個框架 | `src/content.py` 的 `ANALYSIS` 加一個 dict（`layout` 決定版面形狀） |
-| 版面、CSS、JS 行為 | `src/template.html` |
+| 版面、JS 行為 | `src/template.html` |
+| 樣式（含深色模式） | `strategy_toolkit_dark_retested.css`、`strategy_toolkit_surface_hotfix.css` |
 | 產生的 HTML 長相（縮排、class 組合） | `src/render.py` |
 | 事業單位數量上限、行動列數、狀態選項 | `src/content.py` 的 `BCG_MAX_UNITS`／`ACTION_ROWS`／`ACTION_STATUS` |
 

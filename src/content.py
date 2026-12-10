@@ -13,7 +13,7 @@ v2 與 v1 的差別：
 欄位 id 就是存檔的 key，所以 ID_MIGRATION 是「舊存檔能不能搬過來」的關鍵。
 """
 
-TITLE = "商業生命週期策略工具箱 v3"
+TITLE = "策略決策工作台 v4"
 
 SCHEMA_VERSION = 3
 
