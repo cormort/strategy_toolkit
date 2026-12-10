@@ -130,9 +130,13 @@ def render_section(sec):
         out.append(' <details class="fw-guide">')
         out.append(' <summary>%s判讀準則與實例</summary>' % ('原始目的、' if sec.get('origin') else ''))
         if sec.get('origin'):
+            origin = sec['origin']
+            if sec.get('sunzi'):  # 孫子對照放在「出處」那一行之前
+                head, sep, tail = origin.rpartition('\n出處：')
+                origin = (head + '\n孫子對照（整理觀點）：' + sec['sunzi'] + sep + tail) if sep else origin + '\n孫子對照（整理觀點）：' + sec['sunzi']
             # 沿用 fw-criteria 的樣式，深色／淺色主題都不必另寫 CSS
             out.append(' <div class="fw-criteria fw-origin"><strong>原始目的與情境</strong><p>%s</p></div>'
-                       % esc_nl(sec['origin']))
+                       % esc_nl(origin))
         if sec.get('criteria'):
             out.append(' <div class="fw-criteria"><strong>判讀準則</strong><p>%s</p></div>'
                        % esc_nl(sec['criteria']))
