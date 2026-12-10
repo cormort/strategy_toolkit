@@ -19,6 +19,7 @@ index.html            ⚠️ 產生出來的檔案，不要直接編輯
 assets/tailwind.css   產生出來的 Tailwind 靜態 CSS
 strategy_toolkit_dark_retested.css   v4 主要樣式（含深色模式），手寫，template.html 以 <link> 載入
 strategy_toolkit_surface_hotfix.css  v4 表面樣式修正，手寫，排在上一個之後載入
+mitani/index.html     三谷宏治兩書讀書筆記（獨立頁面，不經 build.sh；線上 /strategy_toolkit/mitani/）
 ```
 
 ## 分頁結構
